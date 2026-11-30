@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No such line · Exchange 404</title>
+<meta name="description" content="The page you asked for is not connected. The night operator of Exchange 404 will help you find your way back.">
+<meta name="theme-color" content="#12090c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%2312090c' stroke='%23ff5c61' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23f1e6d6'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --cab:#12090c; --cab2:#1d1014; --bone:#f1e6d6; --ink:#ff5c61; --phos:#9dff7a;
+    --brass:#c9a46a; --dim:#a89a8c; --focus:#9dff7a;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--cab);color:var(--bone);font:16px/1.55 Georgia,"Times New Roman",serif}
+  a{color:var(--bone)}
+  :focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+  .skip{position:absolute;left:-9999px}
+  .skip:focus{left:1rem;top:1rem;background:var(--bone);color:var(--cab);padding:.5rem 1rem;z-index:9}
+  header.bar{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;
+    padding:.8rem 1.2rem;border-bottom:1px solid #3a2328;font:13px/1.3 ui-monospace,Consolas,monospace;letter-spacing:.08em}
+  .tools{display:flex;gap:.5rem;flex-wrap:wrap}
+  button,.btn{font:inherit;cursor:pointer;border:1px solid var(--brass);background:transparent;color:var(--bone);
+    padding:.45rem .8rem;border-radius:3px;text-decoration:none;display:inline-block}
+  button[aria-pressed="true"]{background:var(--brass);color:var(--cab)}
+  .btn.primary{background:var(--bone);color:var(--cab);border-color:var(--bone);font-weight:bold}
+  main{max-width:980px;margin:0 auto;padding:1.5rem 1.2rem 3rem}
+  .ticket{border:1px dashed #5a3a40;padding:1rem 1.2rem;margin:0 0 1.5rem;background:var(--cab2)}
+  .ticket .lbl{font:12px ui-monospace,Consolas,monospace;color:var(--dim);letter-spacing:.12em;text-transform:uppercase}
+  .ticket .num{font:clamp(18px,3.6vw,28px)/1.2 ui-monospace,Consolas,monospace;color:var(--ink);word-break:break-all}
+  h1{font-size:clamp(28px,6vw,52px);line-height:1.05;margin:.2rem 0 .6rem;letter-spacing:-.01em}
+  .lede{max-width:46rem;font-size:1.08rem}
+  .escape{display:flex;gap:.6rem;flex-wrap:wrap;margin:1.2rem 0 2rem}
+  /* switchboard */
+  .board{position:relative;border:2px solid #3a2328;border-radius:6px;padding:1.4rem 1rem 1rem;
+    background:repeating-linear-gradient(90deg,#1a0d11 0 22px,#170b0f 22px 23px)}
+  .board h2{font:13px ui-monospace,Consolas,monospace;letter-spacing:.14em;color:var(--brass);margin:0 0 1rem;text-transform:uppercase}
+  .jacks{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:.9rem;list-style:none;padding:0;margin:0}
+  .jack{display:flex;flex-direction:column;align-items:center;gap:.4rem;padding:.7rem .4rem;border:1px solid #3a2328;border-radius:4px;
+    background:#140a0d;color:var(--bone);width:100%}
+  .jack .hole{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle,#000 0 40%,#6b5434 42% 58%,#2a1b10 60%);
+    box-shadow:inset 0 0 6px #000;position:relative}
+  .jack .lamp{width:10px;height:10px;border-radius:50%;background:#3a2328}
+  .jack.suggest .lamp{background:var(--phos);box-shadow:0 0 10px var(--phos);animation:blink 1.6s steps(2) infinite}
+  .jack.plugged .hole::after{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--ink)}
+  .jack .name{font:13px ui-monospace,Consolas,monospace;letter-spacing:.06em}
+  .jack .route{font-size:12px;color:var(--dim)}
+  .jack.dead .name{text-decoration:line-through;color:var(--dim)}
+  @keyframes blink{50%{opacity:.25}}
+  .status{margin-top:1rem;min-height:3.2em;font:15px/1.5 ui-monospace,Consolas,monospace;color:var(--phos)}
+  .tape{margin-top:1rem;border-left:3px solid var(--ink);padding:.6rem 1rem;background:#0d0608;display:none}
+  .tape.show{display:block}
+  .tape p{margin:.3rem 0}
+  .plate{display:inline-block;margin-top:1.2rem;border:1px solid var(--brass);color:var(--brass);padding:.3rem .7rem;
+    font:12px ui-monospace,Consolas,monospace;letter-spacing:.2em;background:transparent}
+  section.ledger{margin-top:2.2rem}
+  .ledger ol{font:14px ui-monospace,Consolas,monospace;color:var(--dim);padding-left:1.4rem}
+  .ledger form{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem}
+  .ledger input{flex:1 1 220px;background:#0d0608;color:var(--bone);border:1px solid #5a3a40;padding:.45rem .6rem;font:inherit}
+  footer{border-top:1px solid #3a2328;margin-top:3rem;padding:1rem 1.2rem;font-size:13px;color:var(--dim);text-align:center}
+  .flicker{animation:flick 7s infinite}
+  @keyframes flick{0%,92%,100%{opacity:1}93%{opacity:.6}95%{opacity:.95}96%{opacity:.5}}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+  body.calm *{animation:none!important}
+</style>
+</head>
+<body>
+<a class="skip" href="#escape">Skip to the way out</a>
+<header class="bar">
+  <span>EXCHANGE 404 · NIGHT SHIFT · EST. 1953 · CLOSED 1987</span>
+  <div class="tools">
+    <button id="sound" type="button" aria-pressed="false" aria-label="Sound off. Turn on the switchboard hum">🔇 Sound off</button>
+    <button id="calm" type="button" aria-pressed="false">Still the lamps</button>
+    <span role="group" aria-label="Language" class="tools">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="ko" aria-pressed="false">한국어</button>
+      <button type="button" data-lang="hi" aria-pressed="false">हिन्दी</button>
+    </span>
+  </div>
+</header>
+
+<main id="main">
+  <div class="ticket" aria-label="Call ticket">
+    <div class="lbl" data-i18n="ticket">Call ticket · number dialled</div>
+    <div class="num" id="dialled">/</div>
+    <div class="lbl" data-i18n="verdict">Result: no such line (HTTP 404)</div>
+  </div>
+
+  <h1 class="flicker" data-i18n="title">This line was never connected.</h1>
+  <p class="lede" data-i18n="lede">You asked for a page that does not exist on this site. Maybe the link was mistyped, or the page moved. Nothing is broken on your side. The night operator still answers lost calls here, and she will patch you back.</p>
+
+  <nav class="escape" id="escape" aria-label="Ways out">
+    <a class="btn primary" id="home" href="/dead-line-404/" data-i18n="home">Take me home</a>
+    <button type="button" id="back" data-i18n="back">Go back one step</button>
+    <a class="btn" id="guessLink" href="/dead-line-404/" hidden></a>
+  </nav>
+
+  <section class="board" aria-labelledby="boardTitle">
+    <h2 id="boardTitle" data-i18n="board">Switchboard · plug the cord into a line</h2>
+    <ul class="jacks" id="jacks"></ul>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+    <div class="tape" id="tape" aria-live="polite"></div>
+    <button class="plate" id="plate" type="button" aria-label="Brass plate. It says: operator 404">OPERATOR · 404</button>
+  </section>
+
+  <section class="ledger" aria-labelledby="ledgerTitle">
+    <h2 id="ledgerTitle" style="font-size:1.1rem" data-i18n="ledger">Ledger of lost calls</h2>
+    <p style="color:var(--dim);font-size:14px" data-i18n="ledgerNote">Every wrong number that rang tonight. Leave a note for the next person who gets lost. (Kept only in this browser.)</p>
+    <ol id="ledgerList"></ol>
+    <form id="noteForm">
+      <label class="sr" for="note">Your note</label>
+      <input id="note" maxlength="80" autocomplete="off" placeholder="e.g. Try the logbook, it is warm in there">
+      <button type="submit" data-i18n="leave">Leave note</button>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <span data-i18n="foot">HTTP 404 · Not Found · Exchange 404 is a made-up place.</span>
+  <a href="/dead-line-404/">Home</a>
+</footer>
+
+<script>
+(() => {
+  const BASE = "/dead-line-404/";
+  // 이 사이트에 실제로 있는 노선
+  const LINES = [
+    { id: "home",    name: "MAIN DESK", route: "",          live: true },
+    { id: "logbook", name: "LOGBOOK",   route: "logbook/",  live: true },
+    { id: "about",   name: "ABOUT",     route: "about/",    live: true },
+    { id: "weather", name: "WEATHER",   route: "weather/",  live: false },
+    { id: "ghost",   name: "LINE 0",    route: "0/",        live: false },
+    { id: "op",      name: "OPERATOR",  route: "operator/", live: false }
+  ];
+
+  const T = {
+    en: {
+      ticket:"Call ticket · number dialled", verdict:"Result: no such line (HTTP 404)",
+      title:"This line was never connected.",
+      lede:"You asked for a page that does not exist on this site. Maybe the link was mistyped, or the page moved. Nothing is broken on your side. The night operator still answers lost calls here, and she will patch you back.",
+      home:"Take me home", back:"Go back one step", board:"Switchboard · plug the cord into a line",
+      ledger:"Ledger of lost calls", ledgerNote:"Every wrong number that rang tonight. Leave a note for the next person who gets lost. (Kept only in this browser.)",
+      leave:"Leave note", foot:"HTTP 404 · Not Found · Exchange 404 is a made-up place.",
+      guess:(r)=>`Did you mean ${r}?`, ring:"Ringing…", dead:"Dead line. The wire was cut in 1987.",
+      live:(n)=>`Connected to ${n}. Follow the cord →`, hint:(n)=>`The lamp over ${n} is blinking. That is my best guess.`,
+      idle:"Choose a line. The blinking lamp is the operator's guess."
+    },
+    ko: {
+      ticket:"통화표 · 건 번호", verdict:"결과: 없는 회선 (HTTP 404)",
+      title:"이 회선은 연결된 적이 없습니다.",
+      lede:"찾으시는 페이지가 이 사이트에 없습니다. 주소를 잘못 입력했거나 페이지가 옮겨졌을 수 있습니다. 당신 쪽 문제가 아닙니다. 야간 교환원이 아직 길 잃은 전화를 받고 있으니, 돌아가는 길로 연결해 드릴게요.",
+      home:"처음으로 가기", back:"한 단계 뒤로", board:"교환대 · 코드를 회선에 꽂으세요",
+      ledger:"길 잃은 전화 장부", ledgerNote:"오늘 밤 울린 잘못 걸린 번호들. 다음에 길을 잃을 사람에게 한마디 남겨 주세요. (이 브라우저에만 저장됩니다.)",
+      leave:"남기기", foot:"HTTP 404 · 찾을 수 없음 · 404 교환국은 지어낸 장소입니다.",
+      guess:(r)=>`혹시 ${r} 인가요?`, ring:"신호 가는 중…", dead:"끊긴 회선입니다. 1987년에 선이 잘렸어요.",
+      live:(n)=>`${n} 연결됨. 코드를 따라가세요 →`, hint:(n)=>`${n} 위 램프가 깜박입니다. 교환원의 추측이에요.`,
+      idle:"회선을 고르세요. 깜박이는 램프가 교환원의 추측입니다."
+    },
+    hi: {
+      ticket:"कॉल टिकट · डायल किया गया नंबर", verdict:"परिणाम: ऐसी कोई लाइन नहीं (HTTP 404)",
+      title:"यह लाइन कभी जुड़ी ही नहीं थी।",
+      lede:"आप जो पेज ढूँढ रहे हैं वह इस साइट पर नहीं है। शायद लिंक गलत टाइप हुआ या पेज हट गया। आपकी तरफ़ कुछ भी खराब नहीं है। रात की ऑपरेटर अब भी खोई हुई कॉल उठाती है, वह आपको वापस जोड़ देगी।",
+      home:"मुझे होम ले चलो", back:"एक कदम पीछे", board:"स्विचबोर्ड · तार को किसी लाइन में लगाइए",
+      ledger:"खोई हुई कॉल का रजिस्टर", ledgerNote:"आज रात बजे गलत नंबर। अगले खोए हुए व्यक्ति के लिए एक नोट छोड़िए। (सिर्फ़ इसी ब्राउज़र में रहता है।)",
+      leave:"नोट छोड़ें", foot:"HTTP 404 · नहीं मिला · एक्सचेंज 404 एक काल्पनिक जगह है।",
+      guess:(r)=>`क्या आपका मतलब ${r} था?`, ring:"घंटी जा रही है…", dead:"मृत लाइन। तार 1987 में कट गया था।",
+      live:(n)=>`${n} से जुड़ गए। तार के पीछे चलिए →`, hint:(n)=>`${n} के ऊपर का बल्ब टिमटिमा रहा है। यह मेरा अंदाज़ा है।`,
+      idle:"एक लाइन चुनिए। टिमटिमाता बल्ब ऑपरेटर का अंदाज़ा है।"
+    }
+  };
+  let lang = "en";
+  const $ = (s) => document.querySelector(s);
+
+  // 다이얼한 번호 = 실제로 없는 경로
+  let path = location.pathname;
+  if (path.startsWith(BASE)) path = path.slice(BASE.length);
+  path = decodeURIComponent(path).replace(/^\/+/, "");
+  $("#dialled").textContent = "/" + (path || "(blank)");
+
+  // 가장 가까운 실제 노선 추측 (편집 거리)
+  function dist(a, b) {
+    const m = a.length, n = b.length, d = Array.from({ length: m + 1 }, (_, i) => [i]);
+    for (let j = 1; j <= n; j++) d[0][j] = j;
+    for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++)
+      d[i][j] = Math.min(d[i-1][j] + 1, d[i][j-1] + 1, d[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1));
+    return d[m][n];
+  }
+  const first = (path.split("/")[0] || "").toLowerCase();
+  const liveLines = LINES.filter(l => l.live && l.route);
+  let best = LINES[0], bestD = Infinity;
+  for (const l of liveLines) {
+    const dd = dist(first, l.route.replace(/\/$/, ""));
+    if (dd < bestD) { bestD = dd; best = l; }
+  }
+  if (bestD > Math.max(3, first.length * 0.6)) best = LINES[0];
+
+  // 교환대 그리기
+  const ul = $("#jacks");
+  LINES.forEach(l => {
+    const li = document.createElement("li");
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "jack" + (l.live ? "" : " dead") + (l === best ? " suggest" : "");
+    b.dataset.id = l.id;
+    b.innerHTML = `<span class="lamp" aria-hidden="true"></span><span class="hole" aria-hidden="true"></span>
+      <span class="name">${l.name}</span><span class="route">/${l.route || ""}</span>`;
+    b.setAttribute("aria-label", `${l.name} line, ${l.live ? "in service" : "out of service"}${l === best ? ", suggested" : ""}`);
+    b.addEventListener("click", () => plug(l, b));
+    li.appendChild(b); ul.appendChild(li);
+  });
+
+  function setGuess() {
+    const g = $("#guessLink");
+    if (best !== LINES[0]) {
+      g.hidden = false; g.href = BASE + best.route; g.textContent = T[lang].guess("/" + best.route);
+    }
+  }
+
+  function render() {
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const v = T[lang][el.dataset.i18n]; if (typeof v === "string") el.textContent = v;
+    });
+    $("#status").textContent = best !== LINES[0] ? T[lang].hint(best.name) : T[lang].idle;
+    setGuess();
+  }
+  document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => {
+    lang = b.dataset.lang;
+    document.querySelectorAll("[data-lang]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    render();
+  }));
+
+  // 소리: 기본 꺼짐, 보이는 음소거
+  let ctx = null, hum = null, soundOn = false;
+  function click() {
+    if (!soundOn || !ctx) return;
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = "square"; o.frequency.value = 180; g.gain.value = 0.05;
+    g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.12);
+    o.connect(g).connect(ctx.destination); o.start(); o.stop(ctx.currentTime + 0.13);
+  }
+  $("#sound").addEventListener("click", (e) => {
+    soundOn = !soundOn;
+    const b = e.currentTarget;
+    b.setAttribute("aria-pressed", String(soundOn));
+    b.textContent = soundOn ? "🔊 Sound on" : "🔇 Sound off";
+    b.setAttribute("aria-label", soundOn ? "Sound on. Mute the switchboard hum" : "Sound off. Turn on the switchboard hum");
+    if (soundOn) {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      ctx.resume();
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = "sine"; o.frequency.value = 60; g.gain.value = 0.02;
+      o.connect(g).connect(ctx.destination); o.start(); hum = o;
+    } else if (hum) { hum.stop(); hum = null; }
+  });
+
+  $("#calm").addEventListener("click", (e) => {
+    const on = document.body.classList.toggle("calm");
+    e.currentTarget.setAttribute("aria-pressed", String(on));
+  });
+
+  // 뒤로: 기록이 없으면 처음으로
+  $("#back").addEventListener("click", () => {
+    if (history.length > 1 && document.referrer) history.back(); else location.href = BASE;
+  });
+
+  // 코드 꽂기
+  function plug(l, btn) {
+    document.querySelectorAll(".jack").forEach(j => j.classList.remove("plugged"));
+    btn.classList.add("plugged"); click();
+    const s = $("#status");
+    s.textContent = T[lang].ring;
+    setTimeout(() => {
+      if (l.live) {
+        s.innerHTML = "";
+        const a = document.createElement("a");
+        a.href = BASE + l.route; a.textContent = T[lang].live(l.name);
+        a.style.color = "var(--phos)"; s.appendChild(a); a.focus();
+      } else if (l.id === "op") {
+        playTape();
+      } else {
+        s.textContent = T[lang].dead;
+      }
+    }, 450);
+  }
+
+  // 숨은 것: 교환원의 마지막 일지 (OPERATOR 회선 · 놋쇠 판 세 번 · 키보드 4-0-4)
+  const TAPE = [
+    "OPERATOR LOG · ENTRY 404 · night of the closing",
+    "They pulled the last cords at midnight. I stayed.",
+    "Someone has to answer the calls that go nowhere.",
+    `Tonight you dialled /${path || "(blank)"}. It rang into the dark, and I heard it.`,
+    "I cannot connect you there. That place was never built.",
+    "But I kept the line to the main desk warm. It is the brass one, top left.",
+    "Go home. Tell them the operator says goodnight. — M."
+  ];
+  let taped = false;
+  function playTape() {
+    const tape = $("#tape");
+    tape.classList.add("show"); tape.innerHTML = "";
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches || document.body.classList.contains("calm");
+    $("#status").textContent = "…";
+    TAPE.forEach((line, i) => {
+      const p = document.createElement("p");
+      if (i === 0) p.style.color = "var(--ink)";
+      if (reduce) { p.textContent = line; tape.appendChild(p); }
+      else setTimeout(() => { p.textContent = line; tape.appendChild(p); click(); }, i * 900);
+    });
+    if (!taped) { taped = true; addLedger(`/${path || "(blank)"} heard the operator's last log`); }
+  }
+  let plateN = 0;
+  $("#plate").addEventListener("click", () => { click(); if (++plateN >= 3) { plateN = 0; playTape(); } });
+  let keys = "";
+  addEventListener("keydown", (e) => {
+    if (e.target.tagName === "INPUT") return;
+    keys = (keys + e.key).slice(-3);
+    if (keys === "404") playTape();
+  });
+
+  // 장부 (이 브라우저에만)
+  const KEY = "exchange404.ledger";
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } }
+  function save(v) { try { localStorage.setItem(KEY, JSON.stringify(v.slice(-12))); } catch {} }
+  function addLedger(text) {
+    const v = load(); v.push({ t: new Date().toISOString().slice(0, 16).replace("T", " "), text }); save(v); drawLedger();
+  }
+  function drawLedger() {
+    const ol = $("#ledgerList"); ol.innerHTML = "";
+    const v = load();
+    const seed = [{ t: "1987-03-14 23:58", text: "/home-sweet-home — patched back by M." }];
+    [...seed, ...v].forEach(r => { const li = document.createElement("li"); li.textContent = `${r.t} · ${r.text}`; ol.appendChild(li); });
+  }
+  $("#noteForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const n = $("#note").value.trim(); if (!n) return;
+    addLedger(`note: ${n}`); $("#note").value = "";
+  });
+
+  addLedger(`/${path || "(blank)"} rang, no such line`);
+  render();
+
+  // 오프라인에서도 이 페이지가 뜨게
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register(BASE + "sw.js", { scope: BASE }).catch(() => {});
+})();
+</script>
+</body>
+</html>
